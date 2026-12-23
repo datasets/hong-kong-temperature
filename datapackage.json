@@ -1,7 +1,7 @@
 {
   "name": "hong-kong-temperature",
   "title": "Hong Kong Daily Temperature and Hot Nights since 1884",
-  "description": "Hong Kong now has nearly 50 hot nights a year, when it never cools below 28°C; before 1960 it averaged about two. Daily low, mean and high temperatures at the Hong Kong Observatory since 1884, with hot nights, very hot days and cold days counted for each year.",
+  "description": "Hong Kong had nearly 50 hot nights a year in 2016 to 2025, when it never cooled below 28°C; before 1960 it averaged about two. Daily low, mean and high temperatures at the Hong Kong Observatory since 1884, with hot nights, very hot days and cold days counted for each year.",
   "keywords": [
     "hong kong temperature data",
     "hong kong hot nights",
@@ -315,8 +315,8 @@
     },
     {
       "name": "very-hot-and-cold-days",
-      "title": "Hong Kong now has about 45 very hot days a year and 12 cold ones; before 1960 it was 4 and 28",
-      "description": "Days a year with a high of 33°C or more, and with a low of 12°C or less, at the Hong Kong Observatory. The figures in the title are averages for 2016 to 2025 and for all recorded years up to 1959.",
+      "title": "Hong Kong had about 45 very hot days a year in 2016 to 2025, up from about 10 in 1981 to 2010",
+      "description": "Days a year with a high of 33°C or more, and with a low of 12°C or less, at the Hong Kong Observatory. Early very hot days are not strictly comparable, because the thermometers' shelter and method changed. Cold days averaged 28 a year before 1960 and 12 in 2016 to 2025.",
       "resources": [
         "yearly"
       ],

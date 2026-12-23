@@ -3,9 +3,9 @@ Hong Kong had 54 hot nights in 2025, days when the temperature never fell below 
 ## What stands out
 
 - **The six highest years for hot nights are 2020 to 2025.** The record is 61, in 2021. The last three of those years had 160 between them, more than all the recorded years before 1960 put together (122).
-- **Very hot days have already reached a level forecast for mid-century.** In 2012 the Observatory [expected about 51 a year](https://www.weather.gov.hk/en/blog/00000127.htm) by around 2050. Every year from 2021 to 2025 had at least 52, with highs of 33°C or more.
+- **Very hot days are about four times as common as a generation ago.** There were about 45 a year in 2016 to 2025, against 10 in 1981 to 2010. The last five years averaged 53, about the level the Observatory [projected in 2012](https://www.weather.gov.hk/en/blog/00000127.htm) for the middle of the century (51). It also projected 96 hot nights by then; the last five years averaged 55.
 - **Cold days have more than halved**, from about 28 a year before 1960 to 12 a year in 2016 to 2025. In 2019 there was one.
-- **The hottest day on record is 9 August 2026**, at 36.9°C. The coldest is 18 January 1893, at 0.0°C.
+- **The hottest day on record at the Observatory is 9 August 2026**, at 36.9°C. The coldest is 18 January 1893, at 0.0°C.
 
 ## Data
 
@@ -18,8 +18,9 @@ DataHub counted the days. The counts and yearly means match the Observatory's pu
 
 ## Caveats
 
-- **Part of the rise comes from the city itself.** Hong Kong grew up around the station. The Observatory says the long-term rise "[can also be attributed to local urbanisation](https://www.weather.gov.hk/en/blog/00000127.htm)", which it put at about 0.08°C a decade in the 20th century, out of a long-term rise of about 0.12°C a decade.
-- **There is no data for 1940 to 1946**, because of the war.
+- **Part of the rise comes from the city itself.** Hong Kong grew up around the station. The Observatory says the long-term rise "[can also be attributed to local urbanisation](https://www.weather.gov.hk/en/blog/00000127.htm)", which it put at about 0.08°C a decade in the 20th century. Over about 120 years to 2012 the whole rise was about 0.12°C a decade. Cities warm nights more than days, which matters for hot nights.
+- **Early counts of very hot days are not strictly comparable.** The thermometers' shelter or method [changed in 1933, 1947 and 1982](https://www.hko.gov.hk/tc/publica/tn/files/tn108.pdf). Very hot days jump from 1953 for reasons we could not find, and there were about 20 a year in the 1960s; the steep rise is recent.
+- **The source has no data for 1940 to 1946.**
 - **2026 is in the daily file only.** It joins the yearly table once December is in.
 - **Daily means start in April 1884**, so that year has no yearly mean.
 - **A hot night is judged on the whole day's low.** An afternoon storm that cools the air below 28°C rules the day out.
