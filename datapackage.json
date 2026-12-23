@@ -1,0 +1,458 @@
+{
+  "name": "hong-kong-temperature",
+  "title": "Hong Kong Daily Temperature and Hot Nights since 1884",
+  "description": "Hong Kong now has nearly 50 hot nights a year, when it never cools below 28°C; before 1960 it averaged about two. Daily low, mean and high temperatures at the Hong Kong Observatory since 1884, with hot nights, very hot days and cold days counted for each year.",
+  "keywords": [
+    "hong kong temperature data",
+    "hong kong hot nights",
+    "hong kong very hot days",
+    "hong kong daily temperature history",
+    "hong kong hottest day on record",
+    "hong kong weather history",
+    "hong kong climate change data",
+    "hong kong cold days",
+    "hong kong average temperature by year"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "DATA.GOV.HK Terms of Use: free to copy and share, commercially or not, with credit. Not a Creative Commons licence; CC BY 4.0 is the closest standard label",
+      "path": "https://data.gov.hk/en/terms-and-conditions"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hong Kong Observatory, daily maximum, mean and minimum temperatures (DATA.GOV.HK)",
+      "path": "https://data.gov.hk/en-data/dataset/hk-hko-rss-daily-temperature-info-hko"
+    },
+    {
+      "title": "Hong Kong Observatory open data API, daily minimum temperature at the Observatory (CSV)",
+      "path": "https://data.weather.gov.hk/weatherAPI/opendata/opendata.php?dataType=CLMMINT&station=HKO&rformat=csv"
+    },
+    {
+      "title": "Hong Kong Observatory open data API, daily mean temperature at the Observatory (CSV)",
+      "path": "https://data.weather.gov.hk/weatherAPI/opendata/opendata.php?dataType=CLMTEMP&station=HKO&rformat=csv"
+    },
+    {
+      "title": "Hong Kong Observatory open data API, daily maximum temperature at the Observatory (CSV)",
+      "path": "https://data.weather.gov.hk/weatherAPI/opendata/opendata.php?dataType=CLMMAXT&station=HKO&rformat=csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "yearly": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 142
+        },
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0,
+          "minRows": 49642
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "yearly",
+      "path": "data/yearly.csv",
+      "title": "Hot nights, very hot days, cold days and mean temperature in Hong Kong each year since 1884",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. Complete years only; 1940 to 1946 are blank because the Observatory has no data for the war years."
+          },
+          {
+            "name": "hot_nights",
+            "type": "integer",
+            "description": "Days in the year whose lowest temperature was 28.0°C or more (the Observatory's definition of a hot night)."
+          },
+          {
+            "name": "very_hot_days",
+            "type": "integer",
+            "description": "Days in the year whose highest temperature was 33.0°C or more (the Observatory's definition of a very hot day)."
+          },
+          {
+            "name": "extremely_hot_days",
+            "type": "integer",
+            "description": "Days in the year whose highest temperature was 35.0°C or more (the Observatory's definition of an extremely hot day). Included in very_hot_days."
+          },
+          {
+            "name": "cold_days",
+            "type": "integer",
+            "description": "Days in the year whose lowest temperature was 12.0°C or less (the Observatory's definition of a cold day)."
+          },
+          {
+            "name": "mean_temp_c",
+            "type": "number",
+            "description": "Mean temperature of the year in °C: the average of the 12 monthly means, which is how the Observatory's own yearly figure works out. Blank for 1884, when daily means start partway through the year."
+          },
+          {
+            "name": "highest_temp_c",
+            "type": "number",
+            "description": "Highest temperature recorded in the year, in °C."
+          },
+          {
+            "name": "lowest_temp_c",
+            "type": "number",
+            "description": "Lowest temperature recorded in the year, in °C."
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Lowest, mean and highest temperature at the Hong Kong Observatory each day since 1 January 1884",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day. 1940 to 1946 are absent because the Observatory has no data for the war years."
+          },
+          {
+            "name": "min_temp_c",
+            "type": "number",
+            "description": "Lowest temperature of the day in °C."
+          },
+          {
+            "name": "mean_temp_c",
+            "type": "number",
+            "description": "Mean temperature of the day in °C. Blank at the start of 1884, before the source's daily means begin."
+          },
+          {
+            "name": "max_temp_c",
+            "type": "number",
+            "description": "Highest temperature of the day in °C."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "hot-nights",
+      "title": "Hong Kong's six highest years for hot nights are 2020 to 2025, with a record 61 in 2021",
+      "description": "Days a year when the temperature never fell below 28°C at the Hong Kong Observatory. Dark bars are the six highest years.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "isValid(datum.hot_nights) && datum.hot_nights !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.hot_nights)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "bar",
+              "size": 3.8
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1882,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Hot nights a year"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    68
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.yr >= 2020 && datum.yr <= 2025",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Hot nights"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2021"
+              },
+              {
+                "calculate": "toNumber(datum.hot_nights)",
+                "as": "v"
+              },
+              {
+                "calculate": "datum.v + ' in 2021'",
+                "as": "t"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "baseline": "bottom",
+              "dx": 4,
+              "dy": -4,
+              "color": "#111827",
+              "fontSize": 12,
+              "fontWeight": 600
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 1943.5,
+                  "v": 0,
+                  "t": "No data 1940–46"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "angle": 270,
+              "align": "left",
+              "dx": 6,
+              "color": "#6b7280",
+              "fontSize": 11
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "very-hot-and-cold-days",
+      "title": "Hong Kong now has about 45 very hot days a year and 12 cold ones; before 1960 it was 4 and 28",
+      "description": "Days a year with a high of 33°C or more, and with a low of 12°C or less, at the Hong Kong Observatory. The figures in the title are averages for 2016 to 2025 and for all recorded years up to 1959.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "fold": [
+                  "very_hot_days",
+                  "cold_days"
+                ],
+                "as": [
+                  "k",
+                  "n"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'very_hot_days' ? 'Very hot days (33°C or more)' : 'Cold days (12°C or less)'",
+                "as": "series"
+              },
+              {
+                "calculate": "isValid(datum.n) && datum.n !== '' ? toNumber(datum.n) : null",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "invalid": "break-paths-show-path-domains"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1882,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Days a year"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Very hot days (33°C or more)",
+                    "Cold days (12°C or less)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 300
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "Measure"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Days"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 1943.5,
+                  "v": 0,
+                  "t": "No data 1940–46"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "angle": 270,
+              "align": "left",
+              "dx": 6,
+              "color": "#6b7280",
+              "fontSize": 11
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
